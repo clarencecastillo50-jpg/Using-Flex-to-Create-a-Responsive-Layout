@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Using Flex to Create a Responsive Layout</title>
+
+    <style>
+        /*universal selector */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: greenyellow;
+        }
+        
+        #f-container1 {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            gap: 0.5em;
+        }
+        
+        header {
+            flex: 1;
+            background-color: beige;
+            border: 1px solid red;
+        }
+        
+        section {
+            flex: 2;
+            background-color: greenyellow;
+        }
+        
+        #f-container2 {
+            background-color: greenyellow;
+            display: flex;
+            gap: 0.5em;
+            flex-direction: row;
+        }
+        
+        #f-container2 #left-nav {
+            flex: 1;
+            background-color: rgb(85, 172, 86);
+            border: 1px solid red;
+        }
+        
+        #f-container2 #right-nav {
+            flex: 2;
+            background-color: rgb(85, 172, 86);
+            border: 1px solid red;
+        }
+        
+        footer {
+            flex: 1;
+            background-color: beige;
+            border: 1px solid red;
+        }
+        
+        @media (max-width:768px) {
+            #f-container2 {
+                flex-direction: column-reverse;
+            }
+            #f-container2 #left-nav,
+            #f-container2 #right-nav {
+                background-color: rgb(223, 168, 14);
+            }
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <div id="f-container1">
+        <header>This is a Header</header>
+        <section id="f-container2">
+            <div id="left-nav">left-nav</div>
+            <div id="right-nav">right-nav</div>
+        </section>
+        <footer>This is a footer</footer>
+    </div>
+</body>
+
+</html>
